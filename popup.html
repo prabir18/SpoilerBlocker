@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Spoiler Blocker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1 class="title">Spoiler Blocker</h1>
+        <p class="subtitle">Hide or blur videos whose title or channel matches your keywords.</p>
+      </header>
+
+      <section class="section" aria-labelledby="add-heading">
+        <h2 id="add-heading" class="section-title">Add keyword</h2>
+        <form class="add-form" id="add-form" autocomplete="off">
+          <input
+            type="text"
+            id="keyword-input"
+            class="input"
+            placeholder="e.g. The Last of Us, Succession"
+            maxlength="200"
+            aria-label="Keyword to block"
+          />
+          <button type="submit" class="btn btn-primary" id="add-btn">Add</button>
+        </form>
+      </section>
+
+      <section class="section" aria-labelledby="action-heading">
+        <h2 id="action-heading" class="section-title">When a match is found</h2>
+        <div class="radio-group" role="radiogroup" aria-label="Default action for matched videos">
+          <label class="radio-label">
+            <input type="radio" name="action" value="blur" id="action-blur" checked />
+            <span class="radio-text">Blur thumbnail and title (click to reveal)</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="action" value="hide" id="action-hide" />
+            <span class="radio-text">Hide the video completely</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="list-heading">
+        <h2 id="list-heading" class="section-title">Blocklist</h2>
+        <ul class="keyword-list" id="keyword-list" aria-live="polite"></ul>
+        <p class="empty-hint" id="empty-hint">No keywords yet. Add one above.</p>
+      </section>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
